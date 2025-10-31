@@ -1,0 +1,9 @@
+pre-commit:
+  commands:
+    lint:
+      run: cargo clippy -- -Dwarnings
+      
+pre-push:
+  commands:
+    commit-lint:
+      run: git fetch origin master && BASE=$(git merge-base origin/master HEAD) && npx commitlint --config ~/.scripts/commitlint/commitlint.config.cjs --from=$BASE --to=HEAD
